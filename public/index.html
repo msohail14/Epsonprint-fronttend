@@ -95,6 +95,8 @@
     <button class="btn btn-primary" id="btnPrintDemo">Print Test Receipt</button>
     <button class="btn btn-secondary" id="btnKitchen">Print Kitchen Ticket</button>
 
+    <button class="btn btn-secondary" id="btnDebug" style="margin-top:12px;font-size:0.8rem;padding:10px;background:#fef3c7;border:1px solid #f59e0b;color:#92400e;">Check Bridge (Debug)</button>
+
     <div class="status" id="status">Ready. Enter printer IP and tap a button.</div>
   </div>
 
@@ -107,6 +109,10 @@
     function getIp() {
       return (document.getElementById("ip")?.value || "").trim();
     }
+
+    document.getElementById("btnDebug").addEventListener("click", () => {
+      alert(typeof window.EpsonBridge);
+    });
 
     document.getElementById("btnPrintDemo").addEventListener("click", () => {
       const ip = getIp() || "192.168.100.61";
